@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Rigging Experiment: a Horse in Maya — Mutant Tools Quad Template | Render de Martes</title>
+<meta name="description" content="An experiment in progress: a stylized horse rigged by AI, with Claude driving Maya from prompts through the Mutant Tools MCP bridge. Scene cleanup, mouth, tack, mane, viewport look and quadruped guides with coplanar legs.">
+<link rel="canonical" href="https://renderdemartes.com/ai-rigging-a-horse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Rigging Experiment: a Horse in Maya — Mutant Tools Quad Template | Render de Martes">
+<meta property="og:description" content="An experiment in progress: a stylized horse rigged by AI, with Claude driving Maya from prompts through the Mutant Tools MCP bridge.">
+<meta property="og:url" content="https://renderdemartes.com/ai-rigging-a-horse/">
+<meta property="og:image" content="https://renderdemartes.com/assets/img/tut/ai-rigging-a-horse/og-shapes.gif">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="500">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="MetaHuman face shapes on the AI-rigged horse, fading in and out one after the other">
+<meta property="og:site_name" content="Render de Martes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=7f36f3b8">
+<link rel="stylesheet" href="/assets/css/site.css?v=8be7aee8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Esteban Rodriguez", "url": "https://renderdemartes.com/", "jobTitle": "Technical Artist — Rigging & Python", "description": "Character rigger and rigging tools developer. Maya, Unreal, Unity. Creator of Mutant Tools.", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "sameAs": ["https://www.linkedin.com/in/esteban-rodriguez-488a68147/", "https://www.youtube.com/@renderdemartes6049", "https://mutanttools.com/"], "knowsAbout": ["Character rigging", "Autodesk Maya", "Unreal Engine", "Python", "Facial rigging", "Pipeline tools"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "AI rigging a horse with Mutant Tools", "description": "An experiment in progress: a stylized horse rigged by AI, with Claude driving Maya from prompts through the Mutant Tools MCP bridge.", "url": "https://renderdemartes.com/ai-rigging-a-horse/", "author": {"@type": "Person", "name": "Esteban Rodriguez", "url": "https://renderdemartes.com/"}, "step": [{"@type": "HowToStep", "name": "The idea"}, {"@type": "HowToStep", "name": "The model"}, {"@type": "HowToStep", "name": "Getting it ready"}, {"@type": "HowToStep", "name": "Legs that do not flip"}, {"@type": "HowToStep", "name": "Controls"}, {"@type": "HowToStep", "name": "The face"}, {"@type": "HowToStep", "name": "Skinning"}, {"@type": "HowToStep", "name": "The tack as its own rig"}, {"@type": "HowToStep", "name": "Side test: Meta Mutant on a horse"}, {"@type": "HowToStep", "name": "The tack, second pass"}, {"@type": "HowToStep", "name": "The shoulder on the withers"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav__mark" href="/">
+    <img class="nav__logo" src="/assets/img/logo-mark.webp" srcset="/assets/img/logo-mark@2x.webp 2x" width="66" height="96" alt="" decoding="async">
+    <span class="hide-sm">RENDER&nbsp;&nbsp;DE&nbsp;&nbsp;MARTES</span><span class="only-sm">RDM</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="/">CV</a>
+    <a href="/academic/">ACADEMIC</a>
+    <a href="https://mutanttools.com/" target="_blank" rel="noopener"><span class="hide-sm">MUTANT </span>TOOLS <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <article class="wf">
+    <header class="wf__head">
+      <p class="section__kicker">E X P E R I M E N T &nbsp; · &nbsp; 08 &nbsp; O F &nbsp; 08 &nbsp; · &nbsp; I N &nbsp; P R O G R E S S</p>
+      <h1 class="wf__h1">AI rigging a horse with Mutant Tools</h1>
+      <p class="wf__lede">The second experiment: a stylized horse, rigged by AI. Claude drives Maya from prompts through the Mutant Tools MCP bridge, and every step is a script it writes, runs, looks at and measures. This page grows as the rig does.</p>
+      <ul class="chips"><li>MAYA</li><li>MUTANT TOOLS</li><li>QUADRUPED</li><li>MCP</li><li>CLAUDE</li></ul>
+    </header>
+
+    <div class="wf__body">
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/look.webp" alt="The horse as imported with flat colours, with tack and mane, and with ambient occlusion and dark hooves and muzzle" width="1400" height="537" decoding="async"><figcaption>Model: <a href="https://www.artstation.com/marketplace/p/wAeO/stylized-horse-basemesh" target="_blank" rel="noopener">Stylized Horse Basemesh</a> by <a href="https://www.artstation.com/alifarsangi/store" target="_blank" rel="noopener">Ali Farsangi</a>.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">01</span>The idea</h2>
+      <p class="wf-p">The <a href="/ai-rigging-with-mutant-tools/">orc</a> borrowed its rig from a human that was already rigged. A horse has no such donor, so this time the rig is built the normal way: the quadruped template, guides placed on the model, build, skin, test.</p>
+      <p class="wf-p">I write the prompts. Claude drives a live Maya through the Mutant Tools MCP bridge, reads the tool’s own rigging notes first, and checks every step by measuring and looking at it.</p>
+      <h2 class="wf-h2"><span class="wf-h2__n">02</span>The model</h2>
+      <p class="wf-p">The <a href="https://www.artstation.com/marketplace/p/wAeO/stylized-horse-basemesh" target="_blank" rel="noopener">Stylized Horse Basemesh</a> by <a href="https://www.artstation.com/alifarsangi/store" target="_blank" rel="noopener">Ali Farsangi</a>, from the ArtStation marketplace: a clean, quad-based horse with eyes and a strand tail. The saddle, bridle and mane came as separate files.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/model.webp" alt="The horse as imported, plain grey, next to the cleaned scene with flat colours" width="1118" height="700" loading="lazy" decoding="async"><figcaption>As imported, and after the cleanup.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">03</span>Getting it ready</h2>
+      <p class="wf-li">Clean-up. The import came Z-up, 1 m under the floor, with a key on every channel. The horse was already real size (165 cm at the withers), so only the floor was fixed. Keys, history and unused nodes went, and the tail went from 48 strands to 16.</p>
+      <p class="wf-li">The tack arrived 100 times too small, modelled in metres. Scaled up, its girth measures 60 × 71 cm against a 55 × 71 cm barrel, so it fits. Its 713 loose pieces became nine meshes a rigger can use.</p>
+      <p class="wf-li">The mane was 387,000 vertices. Every other strand, reduced, leaves 29,000.</p>
+      <p class="wf-li">The look. Ambient occlusion is baked into vertex colours, so it needs no texture, no renderer, and survives skinning.</p>
+      <h2 class="wf-h2"><span class="wf-h2__n">04</span>Legs that do not flip</h2>
+      <p class="wf-p">The guides come from the Mutant Tools quad template, read off the mesh: slices of each leg give its centre line, and the bulges mark the joints. Each leg sits on one plane, the spine on one straight line.</p>
+      <p class="wf-p">One plane was not enough. Lifting a hind hoof 10 cm flipped the stifle, and a front hoof reaching forward flipped the elbow. The test that found it: lift each foot up to 70 cm, sweep it 60 cm forward and back at every height, and flag any jump.</p>
+      <p class="wf-li">The legs needed a clear Z. The front leg was a C, with elbow and carpus both behind the line. Now the elbow goes back and the carpus forward, and the hind leg zig-zags the same way.</p>
+      <p class="wf-li">The pole. The leg’s pole vector sat 7 cm from the elbow, too close to hold the leg, and it rode with the foot. Now it sits two leg lengths out and stays in the world, so curling or lifting the hoof never turns the knee.</p>
+      <p class="wf-li">The hoof is rigid, so every foot roll pivots on the toe, heel or side edge.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/legs-z.webp" alt="Side x-ray with the new zig-zag leg guides, and the rig in a big step with a front hoof lifted forward and a hind hoof lifted back" width="1400" height="619" loading="lazy" decoding="async"><figcaption>The new guides, and a big step.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">05</span>Controls</h2>
+      <p class="wf-p">The template’s controls were drawn for a much smaller horse: the COG was 5 cm wide on a 230 cm animal. Each ring is now sized from the body it wraps, by casting rays from the control to the skin. Where the limbs merge into the torso the rays run down the body instead of across the leg, so those rings use measured sizes.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/body-ctrls.webp" alt="Side view of the body controls as the template built them, and after shaping" width="1400" height="596" loading="lazy" decoding="async"><figcaption>As built, and shaped.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">06</span>The face</h2>
+      <p class="wf-p">The face is the Mutant Tools human game face: brows, lids, a games mouth with jaw and lips, nose, nostrils, cheeks, teeth and tongue. Its eyelid and lip edges are read from the horse’s own topology.</p>
+      <p class="wf-p">The first version read dead. Raising a brow moved 17 vertices, and opening the jaw tore the cheek and showed the back teeth. What fixed it:</p>
+      <p class="wf-li">The jaw hinge moved behind the eye, at eye height, where a horse’s jaw hinges. On its own that changed little: the weights were the problem.</p>
+      <p class="wf-li">Everything under the bite line rides the jaw, so the back teeth stay covered. The cheek above blends softly, and the lips follow the jaw as much as Mutant’s lip joints do. That took five tries.</p>
+      <p class="wf-li">Brows, nose, nostrils, cheeks and lips reach one and a half to two times further. A raised brow now moves 43 vertices instead of 17.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/face2-jaw-before-after.webp" alt="The jaw open on the old weights, tearing behind the mouth with teeth showing, and on the final weights, smooth" width="1000" height="395" loading="lazy" decoding="async"><figcaption>Jaw open 22°: before and after.</figcaption></figure>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/face2-poses.webp" alt="The face controls on the skin, brows up, a smile and a whinny" width="1400" height="381" loading="lazy" decoding="async"><figcaption>The controls, brows up, a smile, a whinny.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">07</span>Skinning</h2>
+      <p class="wf-p">The body starts from a geodesic voxel bind. Everything after that is a script, rerun from a fresh bind each time something was wrong:</p>
+      <p class="wf-li">The head belongs to the head joint from the throat-latch line forward. The first try cut along the neck and left the muzzle on the neck.</p>
+      <p class="wf-li">Each leg joint keeps weight only near its own bone. A tucked front leg used to move the barrel 18 cm; now the barrel stays still.</p>
+      <p class="wf-li">Hard borders are relaxed where the body folds, and no vertex keeps weight from the other side’s joints.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/skin-body.webp" alt="The skinned horse in a walking step, crouched, and with the neck and head turned" width="1391" height="560" loading="lazy" decoding="async"><figcaption>A step, a crouch, a neck turn.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">08</span>The tack as its own rig</h2>
+      <p class="wf-p">Solid parts get a control: the saddle, the breastplate’s chest plate, each stirrup iron. Straps get ribbons laid along their own centre line: stirrup leathers, girth, breastplate straps, martingale. Strap ends stay on the plate and the girth they hang from, and their middles ride the body under them.</p>
+      <p class="wf-p">The first build ran every ribbon the wrong way, so the stirrup swung from the iron. The right breastplate strap flipped when the torso dropped, because the mirror gave it a negative scale; it is now built on its own.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/props.webp" alt="The horse in a step with a stirrup swung forward, and in a full rear with the tack following" width="933" height="600" loading="lazy" decoding="async"><figcaption>A step with the stirrup swung forward, and a full rear.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">09</span>Side test: Meta Mutant on a horse</h2>
+      <p class="wf-p">On the orc, Meta Mutant wrapped a MetaHuman head onto his head with TopoTransfer and copied Epic’s face rig over. It was worth one try on the horse, in a separate Maya.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/metamutant-picks.webp" alt="The MetaHuman head and the horse head with matching coloured points on eyes, nose, mouth, jaw and ears" width="692" height="600" loading="lazy" decoding="async"><figcaption>The same points picked on the MetaHuman and on the horse.</figcaption></figure>
+      <p class="wf-p">Every step ran, but the wrap could not fit. A human face is a flat oval and a horse face is a 40 cm wedge, so the skin folded along the cheeks, the ears had nothing to pair with, and the jaw only opened the tip of the muzzle. As a face rig: no.</p>
+      <p class="wf-p">The shapes survived, though. Each MetaHuman face control was pushed to its limit and the posed head baked to a mesh: 56 shapes, from jaw open to blinks and nostril flares, ready as blendshapes on the real horse. The three that broke (jaw, mouth side, blink) were rebuilt by script.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/metamutant-highlights.webp" alt="Eight MetaHuman shapes baked on the horse head: jaw open, smile, pucker, funnel, upper lip raise, cheek blow, blink and inner brow raise" width="1000" height="738" loading="lazy" decoding="async"><figcaption>Eight of the 56 shapes.</figcaption></figure>
+      <figure class="wf-media wf-media--video"><video class="wf-video" poster="/assets/img/tut/ai-rigging-a-horse/metamutant-shapes.poster.webp" width="500" height="500" muted loop playsinline preload="none" data-autoplay aria-label="25 MetaHuman shapes on the horse, fading in and out one after the other"><source src="/assets/img/tut/ai-rigging-a-horse/metamutant-shapes.mp4" type="video/mp4"></video><figcaption>25 shapes, one after the other.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">10</span>The tack, second pass</h2>
+      <p class="wf-p">The first tack rig made sense on paper but not in the hand. Every piece was a ribbon or a control, but nothing showed which was which. The rings bent with the straps. The stirrup iron hung off the end of its leather, so moving the iron left the leather behind.</p>
+      <p class="wf-p">The new rule: leather is a ribbon, metal is solid, and the solid part leads.</p>
+      <p class="wf-li">Rings are rigid. Each shoulder ring has its own control and joint, and the strap control at the ring follows it. Leather that loops through a ring sits fully on it for the first 3 cm, then fades back into the strap.</p>
+      <p class="wf-li">The iron leads. It hangs from the saddle. The end of the leather follows the iron, the middle stays halfway, and the iron tilts to hang along its leather. With the iron moved 23 cm forward, leather and iron stay within 0.1 cm of each other.</p>
+      <p class="wf-li">The saddle rides the back on three spine joints instead of one. Moving it moves only the strap ends fixed to it. The girth, the martingale and the strap middles stay on the horse.</p>
+      <p class="wf-li">Rivets move as one piece with their leather. The saddle flaps and the pad blend into the body away from the seat, so they bend with the ribs instead of cutting through them.</p>
+      <p class="wf-li">The controls show what they move: gold outlines fitted to each solid part, small orange bands across the leather. The solid parts drive the strap ends, so the ribbons’ own FK and main controls are hidden.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/tack2-moves.webp" alt="Tack controls on the horse: gold outlines on the saddle, rings and stirrup iron, orange bands on the straps; then the iron moved forward with its leather following, the saddle moved with the straps staying on the body, and a shoulder ring moved" width="1282" height="1128" loading="lazy" decoding="async"><figcaption>The controls, the iron moved, the saddle moved, a shoulder ring moved.</figcaption></figure>
+      <p class="wf-p">The old rig was hiding a bug. The right breastplate ribbon, rebuilt on its own, runs from the chest to the saddle, the opposite way to the left one. A rule written as “the last control goes to the chest ring” pinned that strap’s saddle end to the chest, so moving the saddle bowed the strap off the body. The ends are now picked by distance.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/tack2-farside.webp" alt="The right side with the saddle moved: first the breastplate strap bowing off the chest, then lying flat after the fix" width="1186" height="500" loading="lazy" decoding="async"><figcaption>Right side, saddle moved: before and after.</figcaption></figure>
+      <h2 class="wf-h2"><span class="wf-h2__n">11</span>The shoulder on the withers</h2>
+      <p class="wf-p">The clavicle guide sat deep in the base of the neck, while the pelvis sat on top of the croup. It now sits on the withers and runs down the shoulder blade to the shoulder joint, as the pelvis does at the back. Its weight reaches 13 cm around that bone and fades out by 30 cm, and the border is relaxed. Moving it 8 cm now moves 466 vertices, 102 of them on top of the withers.</p>
+      <figure class="wf-media"><img src="/assets/img/tut/ai-rigging-a-horse/clavicle-withers.webp" alt="The clavicle control lying on the withers, and the shoulder lifted by moving it" width="1074" height="500" loading="lazy" decoding="async"><figcaption>The clavicle on the withers, and moved up.</figcaption></figure>
+      <h3 class="wf-h3">Credits</h3>
+      <p class="wf-li">Model: <a href="https://www.artstation.com/marketplace/p/wAeO/stylized-horse-basemesh" target="_blank" rel="noopener">Stylized Horse Basemesh</a> by <a href="https://www.artstation.com/alifarsangi/store" target="_blank" rel="noopener">Ali Farsangi</a>, ArtStation marketplace. Rig: Mutant Tools quad template in Maya 2026, driven by Claude through the Mutant Tools MCP bridge. Side test: Meta Mutant and TopoTransfer, MetaHuman DNA under Epic’s licence.</p>
+    </div>
+
+    <section class="found found--wf">
+      <p class="found__kicker">N E E D &nbsp; I T &nbsp; P R O D U C T I O N &nbsp; R E A D Y ?</p>
+      <h2 class="found__title">This one is an experiment. Production rigs are my day job.</h2>
+      <p class="found__note">The other workflows on this site are the ones I use in production. If you want them applied to your characters, that is the job.</p>
+      <p class="found__row">
+        <a class="btn" href="https://bluetaperigging.com/" target="_blank" rel="noopener">HIRE BLUETAPE RIGGING <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="/hire-a-freelance-character-rigger/">RIGGING SERVICES →</a>
+      </p>
+    </section>
+
+    <nav class="wf-more" aria-label="More workflows">
+      <p class="section__kicker">M O R E &nbsp; W O R K F L O W S</p>
+      <div class="wf-more__grid"><a class="wf-card" href="/ai-rigging-with-mutant-tools/"><span class="wf-card__title">AI rigging an orc with Mutant Tools</span><span class="wf-card__note">An experiment: an orc rigged 100% by AI</span><span class="wf-card__go">OPEN →</span></a><a class="wf-card" href="/creature-rigging/"><span class="wf-card__title">Creature rigging</span><span class="wf-card__note">Quadruped template, wings, split-geo skinning</span><span class="wf-card__go">OPEN →</span></a><a class="wf-card" href="/face-rig-study/"><span class="wf-card__title">Face rig study</span><span class="wf-card__note">Layered facial systems, region by region</span><span class="wf-card__go">OPEN →</span></a></div>
+    </nav>
+  </article>
+</main>
+
+  <a class="outbound" href="https://mutanttools.com/" target="_blank" rel="noopener">
+    <span class="outbound__left">
+      <span class="outbound__title">MUTANT TOOLS</span>
+      <span class="outbound__note">Modular autorigger for Maya — body, face, quadrupeds, props.</span>
+    </span>
+    <span class="outbound__go">MUTANTTOOLS.COM <span aria-hidden="true">↗</span></span>
+  </a>
+
+<footer class="foot" id="contact">
+  <div class="foot__contact">
+    <p class="section__kicker">C O N T A C T</p>
+    <h2 class="foot__title">Need a rigger?</h2>
+    <p class="foot__lead">Freelance work goes through <a href="https://bluetaperigging.com/" target="_blank" rel="noopener">Bluetape Rigging</a>. For anything else, LinkedIn is the fastest way to reach me.</p>
+    <p class="foot__btns">
+      <a class="btn btn--cyan" href="https://www.linkedin.com/in/esteban-rodriguez-488a68147/" target="_blank" rel="noopener">LINKEDIN PROFILE <span aria-hidden="true">↗</span></a>
+      <a class="btn btn--ghost" href="https://bluetaperigging.com/" target="_blank" rel="noopener">BLUETAPE RIGGING <span aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+  <nav class="foot__services" aria-label="Services">
+    <p class="foot__colhead">SERVICES</p>
+    <a href="/hire-a-freelance-character-rigger/">HIRE A FREELANCE RIGGER</a>
+    <a href="/maya-rigging-services/">MAYA RIGGING</a>
+    <a href="/unreal-engine-character-rigging/">UNREAL RIGGING</a>
+    <a href="/facial-rigging-services/">FACIAL RIGGING</a>
+    <a href="/rigging-outsourcing-for-studios/">RIGGING FOR STUDIOS</a>
+  </nav>
+  <nav class="foot__links" aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/esteban-rodriguez-488a68147/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+    <a href="https://www.youtube.com/@renderdemartes6049/videos" target="_blank" rel="noopener">YOUTUBE ↗</a>
+    <a href="https://mutanttools.com/" target="_blank" rel="noopener">MUTANTTOOLS.COM ↗</a>
+    <a href="/academic/">ACADEMIC</a>
+    <a href="/creature-rigging/">WORKFLOWS</a>
+  </nav>
+  <p class="foot__fine">© 2026 Esteban Rodriguez · Costa Rica, working remotely worldwide · built with Claude — who has time to build a website while building rigs?</p>
+</footer>
+
+<script src="/assets/js/site.js?v=4e685639" defer></script>
+</body>
+</html>

@@ -61,15 +61,21 @@ META = {
    desc="An experiment: an orc rigged 100% by AI, with Claude driving Maya from prompts and no human touching the model or the rig. Body from the Mutant Tools Zombinator, face from Meta Mutant. Rough quality, interesting results.",
    lede="An experiment: a purchased orc with no joints, rigged 100% by AI from prompts.",
    chips=["MAYA","MUTANT TOOLS","ZOMBINATOR","META MUTANT","CLAUDE"]),
+ "ai-rigging-a-horse": dict(
+   title="AI rigging a horse with Mutant Tools",
+   seo="AI Rigging Experiment: a Horse in Maya — Mutant Tools Quad Template | Render de Martes",
+   desc="An experiment in progress: a stylized horse rigged by AI, with Claude driving Maya from prompts through the Mutant Tools MCP bridge.",
+   lede="The second experiment: a stylized horse, rigged by AI.",
+   chips=["MAYA","MUTANT TOOLS","QUADRUPED","MCP","CLAUDE"]),
 }
 
 ORDER = ["creature-rigging", "face-rig-study", "how-to-rig-a-car",
          "prop-rig", "rig-with-mocap-packs", "qt-designer-basics",
-         "ai-rigging-with-mutant-tools"]
+         "ai-rigging-with-mutant-tools", "ai-rigging-a-horse"]
 
 # Pages written by hand, not from tutorials.json. They keep their place in the
 # numbering, the cards and the sitemap, but build() never overwrites them.
-HAND_WRITTEN = {"ai-rigging-with-mutant-tools"}
+HAND_WRITTEN = {"ai-rigging-with-mutant-tools", "ai-rigging-a-horse"}
 
 CARD_NOTE = {
  "the-king": "Mutant Tools rig, dynamics and mocap, taken into Unreal",
@@ -80,6 +86,7 @@ CARD_NOTE = {
  "rig-with-mocap-packs": "Game-ready rig plus HumanIK retargeting",
  "qt-designer-basics": "A Maya tool UI in Qt Designer and PySide",
  "ai-rigging-with-mutant-tools": "An experiment: an orc rigged 100% by AI",
+ "ai-rigging-a-horse": "An experiment in progress: a horse rigged by AI",
 }
 
 
@@ -140,7 +147,7 @@ def render(slug):
 
 def cards(slug):
     others = [s for s in ORDER if s != slug]
-    others = sorted(others, key=lambda s: s not in HAND_WRITTEN)[:3]   # newest first
+    others = sorted(others, key=lambda s: (s not in HAND_WRITTEN, -ORDER.index(s) if s in HAND_WRITTEN else 0))[:3]   # newest first
     return "".join(
         f'<a class="wf-card" href="/{s}/"><span class="wf-card__title">{META[s]["title"].split("—")[0].strip()}</span>'
         f'<span class="wf-card__note">{CARD_NOTE[s]}</span><span class="wf-card__go">OPEN →</span></a>'

@@ -46,6 +46,7 @@ Do not upload `UPLOAD.md`, `.git/` or `.claude/` — working files.
 | `/creature-rigging/` · `/face-rig-study/` · `/how-to-rig-a-car/` | Workflow write-ups, original URLs kept |
 | `/prop-rig/` · `/rig-with-mocap-packs/` · `/qt-designer-basics/` | Workflow write-ups |
 | `/ai-rigging-with-mutant-tools/` | Workflow write-up, **written by hand** — the orc rigged by Claude with the Zombinator and Meta Mutant |
+| `/ai-rigging-a-horse/` | Workflow write-up, **written by hand** — the horse rigged by Claude with the quad template (in progress); its link preview is the Meta Mutant shapes GIF |
 | `/downloads/` | `mutantbot.zip`, `ui_tutorial.zip` — the old upload URLs 301 here |
 
 The five landing pages are **deliberately not in the menu**. They exist to be found in search, they
