@@ -47,6 +47,7 @@ Do not upload `UPLOAD.md`, `.git/` or `.claude/` — working files.
 | `/prop-rig/` · `/rig-with-mocap-packs/` · `/qt-designer-basics/` | Workflow write-ups |
 | `/ai-rigging-with-mutant-tools/` | Workflow write-up, **written by hand** — the orc rigged by Claude with the Zombinator and Meta Mutant |
 | `/ai-rigging-a-horse/` | Workflow write-up, **written by hand** — the horse rigged by Claude with the quad template (in progress); its link preview is the Meta Mutant shapes GIF |
+| `/meta-mutant/` | Tutorial, **generated** — Meta Mutant step by step: a MetaHuman face rig on your own head. See *The Meta Mutant tutorial* below |
 | `/downloads/` | `mutantbot.zip`, `ui_tutorial.zip` — the old upload URLs 301 here |
 
 The five landing pages are **deliberately not in the menu**. They exist to be found in search, they
@@ -112,6 +113,22 @@ the animation when someone asks for it. Smaller GIFs load inline, lazily.
 regeneration keeps it in the numbering, the cards and the sitemap without overwriting it. Its media
 is in `assets/img/tut/ai-rigging-with-mutant-tools/` (already WebP and H.264). A new top-level
 folder only deploys if it has its own line in `.cpanel.yml` — this one does.
+
+## The Meta Mutant tutorial
+
+`/meta-mutant/` is generated, so **do not edit its HTML**: the next build overwrites it. The
+builder lives outside this repo, at `C:\Users\rodri\Desktop\WebsitesDesign\tools\build_meta_mutant.py`
+(its images come from `mm_assets.py` and `mm_gifs.py` next to it). It writes:
+
+- `meta-mutant/index.html`, wrapped in this site's header and footer, read from
+  `ai-rigging-a-horse/index.html` at build time, so a change to the shell carries over on the next build
+- `assets/img/tut/meta-mutant/`: WebP stills, every GIF as H.264 MP4 plus a WebP poster, and
+  `og.jpg` for link previews (in `optimize.py`'s `KEEP_ORIGINAL`)
+
+Its look is `assets/css/meta-mutant.css` and its behaviour `assets/js/meta-mutant.js`: readable files,
+loaded on that page only, every rule scoped to `.mmt`. Edit them here; the builder stamps their
+`?v=` hash. `optimize.py` does not minify them. The page is ninth in `tools/tut.py`'s `ORDER` and in
+`HAND_WRITTEN`, so a regeneration keeps it in the numbering, the cards and the sitemap.
 
 ## The WordPress backup
 

@@ -16,6 +16,7 @@ IMG = os.path.join(SITE, "assets", "img")
 MAXW = 1600
 KEEP_ORIGINAL = {                      # referenced by crawlers/OS, must stay as-is
     "assets/img/og.jpg",                  # og:image - WhatsApp/Facebook need jpg
+    "assets/img/tut/meta-mutant/og.jpg",  # the Meta Mutant tutorial's og:image, same reason
     "assets/img/still/gears-e-day.jpg",
     "assets/img/favicon-32.png",
     "assets/img/apple-touch-icon.png",
